@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les DD à Shanghai — Notre album</title>
+<meta name="description" content="L'album souvenir partagé, en direct, de six et quatre années à Shanghai.">
+<meta name="theme-color" content="#3c332c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Special+Elite&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== COUVERTURE ===== -->
+<section id="cover">
+  <div class="glow"></div>
+
+  <span class="eyebrow">Album souvenir · avec amour, pour toujours</span>
+  <h1>Les DD<br><em>à Shanghai</em></h1>
+
+  <div class="cover-row">
+    <div class="cover-photo">
+      <img src="couple-cover.jpg" alt="Les DD à Shanghai, au bord du Bund">
+    </div>
+    <p class="sub">Tous vos amis de Shanghai se sont réunis pour vous offrir tous nos plus mémorables souvenirs passés ensemble.</p>
+  </div>
+
+  <button class="btn btn-primary" id="btn-open-album">Ouvrir l'album</button>
+</section>
+
+<!-- ===== APPLICATION ===== -->
+<div id="app">
+  <header class="topbar">
+    <button class="topbar-title" id="btn-title-home">L'Album Souvenir des DD</button>
+    <span id="connection-badge" class="connection-badge"></span>
+  </header>
+
+  <!-- Chronologie -->
+  <main class="view" id="view-timeline">
+    <div class="view-header">
+      <h2>Chronologie</h2>
+      <p>Tous vos souvenirs, classés du plus récent au plus ancien.</p>
+    </div>
+    <div id="timeline-container"></div>
+  </main>
+
+  <!-- Galerie -->
+  <main class="view hidden-view" id="view-gallery">
+    <div class="view-header">
+      <h2>Galerie</h2>
+      <p>Toutes les photos et vidéos, en un coup d'œil.</p>
+    </div>
+    <div class="filter-row" id="gallery-filters"></div>
+    <div class="gallery-grid" id="gallery-container"></div>
+  </main>
+
+  <!-- Ajouter -->
+  <main class="view hidden-view" id="view-add">
+    <div class="view-header">
+      <h2 id="add-heading">Ajouter un souvenir</h2>
+      <p>Une date, une anecdote, quelques photos ou vidéos — c'est tout ce qu'il faut.</p>
+    </div>
+    <form class="form-card" id="entry-form">
+      <input type="hidden" id="entry-id">
+      <div class="field">
+        <label for="entry-author">Votre prénom</label>
+        <input type="text" id="entry-author" placeholder="Ex. Camille">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date" required>
+        </div>
+        <div class="field">
+          <label for="entry-tag">Catégorie</label>
+          <select id="entry-tag">
+            <option value="Quotidien">Quotidien</option>
+            <option value="Voyages">Voyages</option>
+            <option value="Amis">Amis</option>
+            <option value="Travail">Travail</option>
+            <option value="Fêtes">Fêtes</option>
+            <option value="Nourriture">Nourriture</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="entry-title">Titre</label>
+        <input type="text" id="entry-title" placeholder="Ex. Notre premier jour à Pudong" required>
+      </div>
+      <div class="field">
+        <label for="entry-note">Anecdote / note</label>
+        <div class="richtoolbar" id="note-toolbar">
+          <button type="button" class="rt-btn" data-cmd="bold" title="Gras"><b>G</b></button>
+          <button type="button" class="rt-btn" data-cmd="italic" title="Italique"><i>I</i></button>
+          <button type="button" class="rt-btn" data-cmd="underline" title="Souligné"><u>S</u></button>
+          <span class="rt-sep"></span>
+          <select id="note-font" class="rt-font" title="Police">
+            <option value="">Police…</option>
+            <option value="Fraunces">Élégante</option>
+            <option value="Work Sans">Simple</option>
+            <option value="Caveat">Manuscrite</option>
+            <option value="Special Elite">Machine à écrire</option>
+          </select>
+          <span class="rt-sep"></span>
+          <div class="rt-swatches" data-mode="fore" title="Couleur du texte">
+            <button type="button" class="rt-swatch" style="background:#3c332c" data-color="#3c332c"></button>
+            <button type="button" class="rt-swatch" style="background:#e07a45" data-color="#e07a45"></button>
+            <button type="button" class="rt-swatch" style="background:#7fa0ac" data-color="#7fa0ac"></button>
+            <button type="button" class="rt-swatch" style="background:#7c8f5e" data-color="#7c8f5e"></button>
+            <button type="button" class="rt-swatch" style="background:#b0413e" data-color="#b0413e"></button>
+          </div>
+          <span class="rt-sep"></span>
+          <div class="rt-swatches" data-mode="hilite" title="Surligner">
+            <button type="button" class="rt-swatch" style="background:#fbe3ac" data-color="#fbe3ac"></button>
+            <button type="button" class="rt-swatch" style="background:#f4cdb3" data-color="#f4cdb3"></button>
+            <button type="button" class="rt-swatch" style="background:#d7e0c7" data-color="#d7e0c7"></button>
+            <button type="button" class="rt-swatch" style="background:#cfe1e6" data-color="#cfe1e6"></button>
+            <button type="button" class="rt-swatch rt-swatch--none" data-color="transparent" title="Effacer le surlignage">✕</button>
+          </div>
+          <span class="rt-sep"></span>
+          <div class="rt-emoji-wrap">
+            <button type="button" class="rt-btn" id="btn-emoji-toggle" title="Emoji">😊</button>
+            <div class="rt-emoji-panel hidden-view" id="emoji-panel">
+              <button type="button" data-emoji="❤️">❤️</button>
+              <button type="button" data-emoji="😍">😍</button>
+              <button type="button" data-emoji="🥰">🥰</button>
+              <button type="button" data-emoji="😂">😂</button>
+              <button type="button" data-emoji="😊">😊</button>
+              <button type="button" data-emoji="🎉">🎉</button>
+              <button type="button" data-emoji="✈️">✈️</button>
+              <button type="button" data-emoji="🌇">🌇</button>
+              <button type="button" data-emoji="📸">📸</button>
+              <button type="button" data-emoji="🍜">🍜</button>
+              <button type="button" data-emoji="🥟">🥟</button>
+              <button type="button" data-emoji="🏮">🏮</button>
+              <button type="button" data-emoji="🎊">🎊</button>
+              <button type="button" data-emoji="🙌">🙌</button>
+              <button type="button" data-emoji="✨">✨</button>
+              <button type="button" data-emoji="💕">💕</button>
+              <button type="button" data-emoji="🌙">🌙</button>
+            </div>
+          </div>
+        </div>
+        <div id="entry-note" class="richtext-editable" contenteditable="true" data-placeholder="Racontez ce moment…"></div>
+      </div>
+      <div class="field">
+        <label>Photos et vidéos</label>
+        <div class="dropzone" id="dropzone">
+          Glissez vos fichiers ici, ou cliquez pour parcourir
+          <input type="file" id="file-input" accept="image/*,video/*" multiple style="display:none">
+        </div>
+        <div class="preview-grid" id="preview-grid"></div>
+      </div>
+      <div class="progress-bar" id="upload-progress" style="display:none;"><div></div></div>
+      <div class="form-actions">
+        <button type="button" class="btn-outline" id="btn-cancel-add">Annuler</button>
+        <button type="submit" class="btn-dark" id="btn-save-entry">Envoyer le souvenir</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Réglages -->
+  <main class="view hidden-view" id="view-settings">
+    <div class="view-header">
+      <h2>Réglages</h2>
+      <p>Vos souvenirs sont stockés en ligne, en toute sécurité, partagés en direct avec les DD.</p>
+    </div>
+
+    <div class="settings-card">
+      <h3>Espace DD</h3>
+      <p>Réservé aux DD : connectez-vous pour voir tous les souvenirs envoyés par vos amis, en direct.</p>
+      <div id="dd-panel"></div>
+    </div>
+  </main>
+
+  <!-- Barre de navigation basse -->
+  <nav class="bottom-nav">
+    <button class="bn-item bn-home active" data-view="timeline">
+      <span class="bn-avatar"><img src="couple-cover.jpg" alt=""></span>
+      <span class="bn-label">Les DD à Shanghai</span>
+    </button>
+    <button class="bn-item bn-add" data-view="add" title="Ajouter un souvenir">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 8v8M8 12h8" stroke="var(--warm-dark)" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="bn-item bn-gallery" data-view="gallery" title="Galerie">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="bn-item bn-settings" data-view="settings" title="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2.3M12 18.2v2.3M20.5 12h-2.3M5.8 12H3.5M17.7 6.3l-1.6 1.6M7.9 16.1l-1.6 1.6M17.7 17.7l-1.6-1.6M7.9 7.9 6.3 6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</div>
+
+<!-- ===== Lightbox ===== -->
+<div id="lightbox">
+  <button class="close" id="lightbox-close">×</button>
+  <button class="nav-btn nav-prev" id="lightbox-prev">‹</button>
+  <div class="content" id="lightbox-content"></div>
+  <button class="nav-btn nav-next" id="lightbox-next">›</button>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
